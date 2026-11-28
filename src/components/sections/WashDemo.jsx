@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { site } from "../../content.js";
-import { initPanelWasher } from "./panelWasher.js";
-import "./HeroWasher.css";
+import { initPanelWasher } from "../../lib/panelWasher.js";
+import "./WashDemo.css";
 
 /*
   "Try it yourself" section: the interactive wash-a-panel demo.
@@ -51,29 +51,6 @@ export default function WashDemo() {
           </div>
 
           <div className="hw-ctl">
-            <p className="hw-sub">Pick a tool, then drag across the panels</p>
-            <div className="hw-picker" role="group" aria-label="Manual cleaning tools">
-              <button type="button" className="hw-pick" data-hw-pick="water" aria-pressed="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 10l-4 4"/>
-                </svg>
-                <span>Pressure washer</span>
-              </button>
-              <button type="button" className="hw-pick" data-hw-pick="shampoo" aria-pressed="false">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M9 3h6v4H9z"/><path d="M7 7h10v14H7z"/>
-                </svg>
-                <span>Shampoo</span>
-              </button>
-              <button type="button" className="hw-pick" data-hw-pick="brush" aria-pressed="false">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M18 3l3 3-9 9-3-3 9-9z"/><path d="M9 12l-5 5v4h4l5-5"/>
-                </svg>
-                <span>Brush</span>
-              </button>
-            </div>
-            <p className="hw-sub">Or tap a step to watch it done automatically</p>
-
             <div className="hw-tools" role="group" aria-label="The four cleaning steps">
               {STEP_LABELS.map((label, i) => (
                 <button key={label} type="button" className="hw-tool" data-hw-step={i} aria-pressed="false">

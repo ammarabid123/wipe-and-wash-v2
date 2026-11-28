@@ -1,10 +1,8 @@
 import { useEffect, useRef } from "react";
-import "./SociableKitWidget.css";
+import "./Reviews.css";
 
 /*
   Reviews section: heading + short line + SociableKit Google reviews widget.
-  This file replaces Reviews.jsx, so Reviews.jsx can be deleted.
-  In App.jsx use:  import Reviews from "./components/sections/SociableKitWidget.jsx";  (and keep <Reviews />)
 
   SociableKit gives you an embed code that looks like this:
     <div class="sk-ww-google-reviews" data-embed-id="25732264"></div>
@@ -25,7 +23,7 @@ const SK = {
   scriptSrc: "https://widgets.sociablekit.com/google-reviews/widget.js",
 };
 
-export default function SociableKitReviews() {
+export default function Reviews() {
   const boxRef = useRef(null);
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { steps } from "../../content.js";
 
-// Scrolls the interactive demo into view, then asks it to play the chosen step (see panelWasher.js)
+// Scrolls the interactive demo into view, then asks it to play the chosen step (see src/lib/panelWasher.js)
 function watchStep(index) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const stage = document.querySelector(".hw-stage") || document.getElementById("home");

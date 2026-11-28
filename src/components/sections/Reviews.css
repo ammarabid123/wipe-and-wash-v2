@@ -1,4 +1,4 @@
-/* Styles for the reviews section widget (used by SociableKitWidget.jsx) */
+/* Styles for the reviews section widget (used by Reviews.jsx) */
 .rw-wrap{margin-top:24px}
 /* --rw-zoom shrinks the whole widget (cards, text, spacing) so it is less tall. 1 = original size.
    Try .7 for even shorter, .9 for a little shorter. */
