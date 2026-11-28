@@ -54,7 +54,7 @@ function StepCard({ step, index }) {
         src={step.img}
         alt={step.alt}
         width="800"
-        height="600"
+        height="800"
         loading="lazy"
         decoding="async"
         onPointerDown={(event) => { pointerType.current = event.pointerType; }}

@@ -26,7 +26,7 @@ export default function Results() {
                 <div className="compare">
                   <img className="before" src={result.before} alt={`Solar panels before cleaning: ${result.title}, ${result.meta}`} loading="lazy" decoding="async" />
                   <img src={result.after} alt={`Solar panels after cleaning: ${result.title}, ${result.meta}`} loading="lazy" decoding="async" />
-                  <label>Before</label><label>After</label>
+                  <span className="compare-tag">Before</span><span className="compare-tag">After</span>
                 </div>
                 <div className="result-meta">
                   <b>{result.icon === "home" ? <IconHome /> : <IconFactory />} {result.title}</b>

@@ -12,7 +12,7 @@ export default function WhyChoose() {
   return (
     <section className="why" id="why-choose">
       <div className="wrap why-layout">
-        <div className="why-title">Why Choose<br />Wipe & Wash?</div>
+        <h2 className="why-title">Why Choose<br />Wipe & Wash?</h2>
         {reasons.map(([Icon, title, description]) => (
           <div className="why-item" key={title}>
             <i><Icon /></i><b>{title}</b><small>{description}</small>

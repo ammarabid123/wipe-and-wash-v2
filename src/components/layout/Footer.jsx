@@ -8,14 +8,14 @@ export default function Footer() {
         <div className="wrap footer-grid">
           <div className="footer-column footer-about">
             <a className="brand" href="#home">
-              <img src="/images/logo-white.png" alt="Wipe & Wash" loading="lazy" decoding="async" />
+              <img src="/images/logo-white-600.webp" alt="Wipe & Wash" width="600" height="250" loading="lazy" decoding="async" />
             </a>
-            <p className="footer-tagline">Solar Lagaooo... Lekin Saaf Bhi Tou Rakhooo...</p>
+            <p className="footer-tagline" lang="ur-Latn">Solar Lagaooo... Lekin Saaf Bhi Tou Rakhooo...</p>
             <p>Professional Solar Panel Cleaning Services For Homes, Businesses And Factories.</p>
           </div>
           <div className="footer-center">
           <div className="footer-column footer-quick-links">
-            <h3><br/>Quick Links</h3>
+            <h3>Quick Links</h3>
             <nav className="footer-links" aria-label="Footer">
               <a href="#process">Our Process</a>
               <a href="#results">Our Results</a>
@@ -30,7 +30,7 @@ export default function Footer() {
           </div>
           </div>
           <div className="footer-column footer-contact">
-            <h3><br/>Contact</h3>
+            <h3>Contact</h3>
             <p>Serving Homes, Businesses And Factories Across Karachi.</p>
             <address className="footer-address">{site.address}</address>
             <p className="footer-hours">Open {site.hours}</p>

@@ -133,6 +133,7 @@ export default function Calculator() {
 
   return (
     <section className="ww-loss-section ww-compact" id="solar-loss-calculator">
+      <h2 className="ww-sr-only">Solar panel loss calculator</h2>
       <div className="ww-loss-shell">
         <form className="ww-assessment-card" onSubmit={calculateLoss}>
           <div className="ww-card-topline">

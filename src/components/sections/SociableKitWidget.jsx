@@ -75,7 +75,7 @@ export default function SociableKitReviews() {
         </div>
       </div>
       <div className="wrap rw-wrap">
-        <div className="rw-widget" ref={boxRef} aria-label="Customer reviews from Google" />
+        <div className="rw-widget" ref={boxRef} role="region" aria-label="Customer reviews from Google" />
       </div>
     </section>
   );

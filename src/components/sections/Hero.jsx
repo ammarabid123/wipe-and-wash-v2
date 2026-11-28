@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { site } from "../../content.js";
 import {
   IconBadge,
   IconBolt,
@@ -88,7 +89,7 @@ export default function Hero() {
             <a className="btn yellow" href="#calculator">
               <IconCalc /> Calculate My Energy Loss
             </a>
-            <a className="btn outline" href="https://wa.me/923202112387" target="_blank" rel="noopener noreferrer">
+            <a className="btn outline" href={`https://wa.me/${site.whatsappNumber}`} target="_blank" rel="noopener noreferrer">
               <IconWhatsApp /> Book on WhatsApp
             </a>
           </div>
