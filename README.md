@@ -30,7 +30,8 @@ scripts/optimize-images.mjs     Makes WebP versions of pictures
 src/
   main.jsx                      React entry point
   App.jsx                       Order of the page sections
-  content.js                    Business details and page text (phone, address, hours, steps, results, FAQs)
+  content.js                    Business details and page text (phone, email, address, hours, steps, results, FAQs)
+  areas.js                      List of Karachi areas for the calculator and quote form drop-downs
   icons.jsx                     SVG icons
   index.css                     Site-wide styles
   lib/panelWasher.js            The "wash the panel" canvas game
@@ -47,7 +48,8 @@ Results, Why Choose, Reviews, FAQ + quote form, Footer.
 
 | I want to change | Edit |
 | --- | --- |
-| Phone, WhatsApp number, address, opening hours, Facebook/Instagram | `src/content.js` (`site`). Also update the same details in `index.html` (JSON-LD) |
+| Phone, WhatsApp number, email, address, opening hours, Facebook/Instagram | `src/content.js` (`site`). Also update the same details in `index.html` (JSON-LD) |
+| Karachi areas in the drop-downs | `src/areas.js` (sorted automatically; visitors can also pick "Other area in Karachi" and type theirs) |
 | Process steps, results (before/after), FAQs | `src/content.js` |
 | Reviews widget | `src/components/sections/Reviews.jsx` (`SK` block: embed id from SociableKit) |
 | Quote form fields or messages | `src/components/sections/ContactSection.jsx` |
@@ -55,7 +57,7 @@ Results, Why Choose, Reviews, FAQ + quote form, Footer.
 | Colours, spacing, responsive rules | `src/index.css` (calculator: `Calculator.css`) |
 | Page title, description, link preview, schema | `index.html` |
 
-Keep every phone number, address and opening hours the same on the page, in `content.js` and in the JSON-LD of `index.html`.
+Keep every phone number, email, address and opening hours the same on the page, in `content.js` and in the JSON-LD of `index.html`.
 
 ## Pictures and videos
 

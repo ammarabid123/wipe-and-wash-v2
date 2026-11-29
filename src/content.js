@@ -5,6 +5,7 @@ export const site = {
   whatsappNumber: "923202112387",
   facebook: "https://www.facebook.com/wipeandwashsolarpanelcleaningkarachi/",
   instagram: "https://www.instagram.com/wipeandwashofficial/",
+  email: "info@wipeandwash.com",
   address: "G-33 Rajput Mall, Block G, North Nazimabad, Karachi, 74700",
   hours: "Mon–Sat, 6 am – 8 pm",
 };
@@ -63,7 +64,7 @@ export const results = [
     before: "/images/ind-before.webp",
     after: "/images/ind-after.webp",
     title: "Industrial Project",
-    meta: "445 kW System · Korangi, Karachi",
+    meta: "445 kW System · Gadap, Karachi",
     icon: "factory",
   },
 ];

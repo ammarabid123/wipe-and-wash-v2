@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { KARACHI_AREAS, OTHER_AREA } from "../../areas.js";
 import { site } from "../../content.js";
 import "./Calculator.css";
 
@@ -31,18 +32,6 @@ const DURATION_OPTIONS = [
   { label: "6 Months", days: 180 },
 ];
 
-const KARACHI_AREAS = [
-  { name: "DHA", frequency: "15 days", note: "Coastal air and dust can settle on panels." },
-  { name: "Clifton", frequency: "15 days", note: "Coastal exposure can leave deposits on glass." },
-  { name: "Gulberg", frequency: "15 days", note: "A practical starting schedule for a residential system." },
-  { name: "Gulshan-e-Iqbal", frequency: "15 days", note: "Road and construction dust can build up on panels." },
-  { name: "Gulistan-e-Johar", frequency: "15 days", note: "Dust exposure can vary with nearby roads and construction." },
-  { name: "Bahria Town", frequency: "23 days", note: "A starting point for areas with comparatively less coastal exposure." },
-  { name: "PECHS", frequency: "15 days", note: "Urban dust and nearby traffic can contribute to soiling." },
-  { name: "North Nazimabad", frequency: "15 days", note: "Urban dust levels and site conditions should guide scheduling." },
-  { name: "Korangi", frequency: "15 days", note: "Industrial and road dust may require more frequent checks." },
-  { name: "Other Karachi area", frequency: "15 days", note: "We recommend checking actual panel condition regularly." },
-];
 
 const LOSS_BENCHMARKS = [
   { days: 0, loss: 0 },
@@ -82,18 +71,18 @@ function buildQuoteLink(result) {
     "Assalam-o-Alaikum Wipe & Wash.",
     "Cleaning Quotation Request (from the Solar Loss Calculator)",
     `System size: ${formatNumber(result.capacity)} kW`,
-    `Area: ${result.area}`,
+    result.area ? `Area: ${result.area}` : null,
     `Last cleaned: ${result.durationLabel} ago`,
     `Electricity rate: Rs. ${formatPKR(result.tariff)} per unit`,
     `Estimated loss: Rs. ${formatPKR(result.financialLoss)} (about ${formatNumber(result.lostUnits)} kWh over ${result.days} days)`,
     "Please contact me with a quotation.",
-  ].join("\n");
+  ].filter(Boolean).join("\n");
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 export default function Calculator() {
   const [capacity, setCapacity] = useState(10);
-  const [area, setArea] = useState("DHA");
+  const [area, setArea] = useState("");
   const [durationIndex, setDurationIndex] = useState(3);
   const [tariff, setTariff] = useState(DEFAULT_TARIFF);
   const [showTariff, setShowTariff] = useState(false);
@@ -194,9 +183,11 @@ export default function Calculator() {
                   setResult(null);
                 }}
               >
-                {KARACHI_AREAS.map((item) => (
-                  <option value={item.name} key={item.name}>{item.name}</option>
+                <option value="">Select your area</option>
+                {KARACHI_AREAS.map((name) => (
+                  <option value={name} key={name}>{name}</option>
                 ))}
+                <option value={OTHER_AREA}>{OTHER_AREA}</option>
               </select>
               <span className="ww-select-chevron" aria-hidden="true">⌄</span>
             </label>

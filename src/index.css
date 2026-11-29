@@ -366,3 +366,9 @@ input,select{max-width:100%}
 .why-title{margin:0}
 /* footer headings had a <br> to push them down; this does the same with CSS */
 .footer-column h3,.footer-quick-links h3{margin-top:20px}
+
+/* ---- Footer email, and the "type your area" field of the quote form ---- */
+.footer-email{margin:5px 0}
+.footer-email a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.footer-email a:hover{color:var(--yellow)}
+.area-other{grid-column:1/-1}

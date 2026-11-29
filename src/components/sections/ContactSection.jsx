@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { KARACHI_AREAS, OTHER_AREA } from "../../areas.js";
 import { faqs, openWhatsApp, site, submitQuote } from "../../content.js";
 import { IconCalc, IconPanels, IconPin, IconWhatsApp } from "../../icons.jsx";
 
@@ -103,6 +104,8 @@ function FaqList({ items }) {
 function QuoteForm() {
   const [submitted, setSubmitted] = useState(false);
   const [phoneError, setPhoneError] = useState("");
+  const [areaChoice, setAreaChoice] = useState("");
+  const areaIsOther = areaChoice === OTHER_AREA;
   const phoneRef = useRef(null);
   const [capacityType, setCapacityType] = useState("panels"); // "panels" | "kw"
   const [capacity, setCapacity] = useState("");
@@ -119,6 +122,9 @@ function QuoteForm() {
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
     delete data.capacityType;
+    data.location = areaIsOther ? (data.areaOther || "").trim() : data.areaChoice; // one value for WhatsApp and email
+    delete data.areaChoice;
+    delete data.areaOther;
     if (data.website) return; // hidden spam-trap field: only bots fill it in
 
     if (!PK_MOBILE.test(phoneDigits(data.phone || ""))) {
@@ -146,6 +152,7 @@ function QuoteForm() {
     form.reset();
     setCapacityType("panels");
     setCapacity("");
+    setAreaChoice("");
   }
 
   return (
@@ -203,7 +210,18 @@ function QuoteForm() {
         </span>
         <small id="capacity-hint" className="field-hint">Enter a number from {limit.min} to {limit.max.toLocaleString("en-US")}</small>
       </label>
-      <label className="field">Area in Karachi *<input name="location" required placeholder="Your area" /></label>
+      <label className="field">Area in Karachi *
+        <select name="areaChoice" required value={areaChoice} onChange={(event) => setAreaChoice(event.target.value)}>
+          <option value="">Select your area</option>
+          {KARACHI_AREAS.map((name) => <option key={name} value={name}>{name}</option>)}
+          <option value={OTHER_AREA}>{OTHER_AREA}</option>
+        </select>
+      </label>
+      {areaIsOther ? (
+        <label className="field area-other">Type your area *
+          <input name="areaOther" required maxLength={100} placeholder="e.g. Block 5, Gulshan-e-Iqbal" autoComplete="off" />
+        </label>
+      ) : null}
       <button className="btn yellow" type="submit"><IconWhatsApp /> Get My Quote on WhatsApp →</button>
       <small className="field-hint form-note">We use your details only to reply to your quote request.</small>
       {submitted ? (

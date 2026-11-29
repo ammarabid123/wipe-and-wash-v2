@@ -34,6 +34,9 @@ export default function Footer() {
             <p>Serving Homes, Businesses And Factories Across Karachi.</p>
             <address className="footer-address">{site.address}</address>
             <p className="footer-hours">Open {site.hours}</p>
+            <p className="footer-email">
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </p>
             <p>
               <a className="footer-phone" href={`tel:${site.phoneTel}`}>
                 {site.phoneDisplay}

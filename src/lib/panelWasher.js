@@ -208,9 +208,21 @@ export function initPanelWasher(root) {
     ["brush", "Gentle brush scrubbing", "Step 3: a soft brush works the foam into the stubborn spots.", 4600, 14],
     ["water", "Final pressure wash", "Step 4: a last pressure wash clears the suds and leaves clear glass.", 3400, 9],
   ];
-  const btns = [...root.querySelectorAll("[data-hw-step]")];
+   const btns = [...root.querySelectorAll("[data-hw-step]")];
+  const pickBtns = [...root.querySelectorAll("[data-hw-pick]")];
   btns.forEach((b) => { b.onclick = () => runStep(+b.dataset.hwStep); });
-  function pick(t, i) { tool = t; if (i !== undefined) cur = i; btns.forEach((b, j) => b.setAttribute("aria-pressed", j === cur)); }
+  pickBtns.forEach((b) => {
+    b.onclick = () => {
+      if (demo) stopDemo();
+      pick(b.dataset.hwPick, -1);
+    };
+  });
+  function pick(t, i) {
+    tool = t;
+    if (i !== undefined) cur = i;
+    btns.forEach((b, j) => b.setAttribute("aria-pressed", j === cur));
+    pickBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.hwPick === tool));
+  }
 
   function drawTool() {
     const ox = W + 40, oy = H + 70, L = Math.hypot(pos.x - ox, pos.y - oy), ux = (pos.x - ox) / L, uy = (pos.y - oy) / L;
